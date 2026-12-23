@@ -144,10 +144,10 @@ def dc_promo(lang="en", heading="h2", link=True):
     tr = lang == "tr"
     base = "/dealcraft/tr/" if tr else "/dealcraft/"
     k, h, lead, chips, see = (("Yeni · iPhone", "Müşteri masada.<br><span>Satışı sen kapat.</span>",
-                               "Bir satış eğitimi kart oyunu. Her turda bir cevap kartı oyna, satışı kapat. Her kartın arkasında gerçek bir satış tekniği var; bazıları tuzak.",
+                               "Bir satış eğitimi kart oyunu. Kartını seç, masaya fırlat, satışı kapat. Her kartın arkasında gerçek bir satış tekniği var; bazıları tuzak. 180 müşterinin hepsi ücretsiz.",
                                ["6 sektör", "180 müşteri", "13 teknik"], "Oyunu gör") if tr else
                               ("New · iPhone", "The client is seated.<br><span>You close.</span>",
-                               "A sales-training card game. Play one reply card per turn and close the deal. Every card hides a real sales technique; some are traps.",
+                               "A sales-training card game. Pick a card, throw it on the table, close the deal. Every card hides a real sales technique; some are traps. All 180 customers are free.",
                                ["6 sectors", "180 customers", "13 techniques"], "See the game"))
     chips_html = "".join(f"<span>{c}</span>" for c in chips)
     soon, get = ("Yakında", "App Store'dan") if tr else ("Coming soon to the", "Download on the")
@@ -174,8 +174,8 @@ def dc_promo(lang="en", heading="h2", link=True):
 
 GAMES = [
     dict(cls="dc", name="DealCraft", sub="Sales Training Card Game", page="/dealcraft/", icon="/dealcraft/img/icon.png", shot="/dealcraft/img/en-raw-turn.webp",
-         text="Sit across from a customer, play one reply card per turn and close the deal. Every card hides a real sales technique; some are traps.",
-         chips=["Card game", "180 customers", "TR + EN"], cta=store(DEAL_STORE, DEAL_LIVE, small=True)),
+         text="Sit across from a customer, throw one reply card per turn and close the deal. Every card hides a real sales technique; some are traps.",
+         chips=["Card game", "180 customers", "Free"], cta=store(DEAL_STORE, DEAL_LIVE, small=True)),
     dict(cls="loom", name="Loom Pop!", sub="Yarn Ball Shooter", page="/loom-pop/", icon="/loom-pop/img/icon.png", shot="/loom-pop/img/shot-1.webp",
          text="Aim, pop and weave. Match three yarn balls and every pop knits a picture on the loom, stitch by stitch.",
          chips=["Puzzle", "200 patterns", "Free"], cta=store(LOOM_STORE, small=True)),
@@ -297,34 +297,34 @@ def deal_page(lang):
     tr = lang == "tr"
     p = "tr-" if tr else "en-"
     T = (dict(how="Neler var?", shots="Oyundan kareler", faq="Sık sorulanlar",
-              feats=[(2, "Her kart bir teknik", "SPIN soruları, Hissediyorum-Hissetti-Buldu, BANT, değer çerçeveleme… Masada öğrenirsin."),
-                     (3, "İnandırıcı tuzaklar", "Abartılı vaat, sahte aciliyet, kestirme yol. Kulağa doğru gelir; bedelini müşteri sonra ödetir."),
+              feats=[(6, "Her kart bir teknik", "SPIN soruları, Hissediyorum-Hissetti-Buldu, BANT, değer çerçeveleme… Masada öğrenirsin."),
+                     (4, "İnandırıcı tuzaklar", "Abartılı vaat, sahte aciliyet, kestirme yol. Kulağa doğru gelir; bedelini müşteri sonra ödetir."),
                      (5, "180 elle yazılmış müşteri", "Emlak, perakende, telekom, otomotiv, yazılım ve sigorta: her sektörde 30 bölüm."),
-                     (4, "Neden doğru, neden yanlış", "Her hamleden sonra kısa bir açıklama, her bölüm sonunda bir ders kartı."),
-                     (6, "Teknik Kütüphanesi", "13 teknik ve 8 tuzak; ne zaman işe yarar, ne zaman geri teper."),
+                     (3, "İkinci şans", "Müşteri masadan kalkarsa onu bir kez geri çağırabilirsin."),
+                     (8, "Teknik karnen", "En güçlü tekniğin, en sık düştüğün tuzak ve 13 teknikle 8 tuzağın anlatıldığı kütüphane."),
                      (7, "Unvan, madalya, sertifika", "Stajyerden Satış Efsanesine unvanlar, maraton ve sıralama tablosu.")],
-              facts=[("Sektör", "6"), ("Müşteri", "180"), ("Teknik", "13 + 8 tuzak"), ("Fiyat", "Ücretsiz başla, tek seferlik tam sürüm")],
-              faqs=[("Ücretli mi?", "Perakende sektörü (30 bölüm) ücretsiz. Diğer sektörler, Satış Maratonu ve reklamsız oyun tek seferlik tam sürüm satın almasıyla açılır. Abonelik yoktur."),
+              facts=[("Sektör", "6"), ("Müşteri", "180"), ("Teknik", "13 + 8 tuzak"), ("Fiyat", "Ücretsiz")],
+              faqs=[("Ücretli mi?", "Hayır. 180 bölümün hepsi ve Satış Maratonu ücretsiz. Oyunda reklam var; istersen tek seferlik bir satın almayla kaldırırsın. Abonelik yoktur."),
                     ("Hesap açmam gerekir mi?", "Hayır. İlerlemen cihazında saklanır. Sıralama tablosu isteğe bağlıdır ve yalnızca bir görünen ad ister."),
                     ("İnternet gerekir mi?", "Hayır, internetsiz de oynanır. Sıralama tablosu için çevrimiçi oynanan bölümler sayılır."),
                     ("Gerçek satış eğitimi yerine geçer mi?", "DealCraft bir eğitim oyunudur. Bölümlerdeki yasal ve teknik bilgiler sadeleştirilmiştir; hukuki ya da mali tavsiye değildir.")],
               helps=[("destek.html", "Destek", "Nasıl oynanır, satın alma, sıralama."), ("gizlilik.html", "Gizlilik", "Hesap yok; reklamlar Google AdMob ile."),
-                     ("kosullar.html", "Kullanım koşulları", "Lisans, tam sürüm, sıralama kuralları."), ("/dealcraft/", "English", "Read this page in English.")])
+                     ("kosullar.html", "Kullanım koşulları", "Lisans, reklamsız sürüm, sıralama kuralları."), ("/dealcraft/", "English", "Read this page in English.")])
          if tr else
          dict(how="What's inside", shots="From the game", faq="Questions",
-              feats=[(2, "Every card is a technique", "SPIN questions, Feel-Felt-Found, BANT, value framing… You learn it at the table."),
-                     (3, "Traps that sound right", "Over-promises, fake urgency, shortcuts. They sound reasonable; the customer makes you pay later."),
+              feats=[(6, "Every card is a technique", "SPIN questions, Feel-Felt-Found, BANT, value framing… You learn it at the table."),
+                     (4, "Traps that sound right", "Over-promises, fake urgency, shortcuts. They sound reasonable; the customer makes you pay later."),
                      (5, "180 hand-written customers", "Real estate, retail, telecom, automotive, software and insurance: 30 chapters each."),
-                     (4, "Why it worked, or didn't", "A short explanation after every move and a lesson card after each chapter."),
-                     (6, "Technique library", "13 techniques and 8 pitfalls: when each works and when it backfires."),
+                     (3, "A second chance", "When a customer walks, you can call them back once."),
+                     (8, "Your technique report", "Your strongest technique, the trap you hit most, and a library of 13 techniques and 8 pitfalls."),
                      (7, "Titles, medals, certificate", "From Sales Trainee to Sales Legend, the Sales Marathon and a leaderboard.")],
-              facts=[("Sectors", "6"), ("Customers", "180"), ("Techniques", "13 + 8 pitfalls"), ("Price", "Free to start, one-time full version")],
-              faqs=[("Is it free?", "Retail (30 chapters) is free. The other sectors, the Sales Marathon and ad-free play come with a one-time full-version purchase. No subscription."),
+              facts=[("Sectors", "6"), ("Customers", "180"), ("Techniques", "13 + 8 pitfalls"), ("Price", "Free")],
+              faqs=[("Is it free?", "Yes. All 180 chapters and the Sales Marathon are free. The game shows ads; a one-time purchase removes them if you like. No subscription."),
                     ("Do I need an account?", "No. Your progress stays on your device. The leaderboard is optional and only asks for a display name."),
                     ("Does it need internet?", "No, it plays offline too. For the leaderboard, chapters played online count."),
                     ("Is it real sales training?", "DealCraft is a training game. Legal and technical details in the chapters are simplified; they are not legal or financial advice.")],
               helps=[("support.html", "Support", "How to play, purchases, leaderboard."), ("privacy.html", "Privacy", "No accounts; ads by Google AdMob."),
-                     ("terms.html", "Terms of use", "License, full version, leaderboard rules."), ("/dealcraft/tr/", "Türkçe", "Bu sayfayı Türkçe oku.")]))
+                     ("terms.html", "Terms of use", "License, ad-free version, leaderboard rules."), ("/dealcraft/tr/", "Türkçe", "Bu sayfayı Türkçe oku.")]))
     feats = "".join(f'<article class="feature card reveal"><img src="/dealcraft/img/{p}shot-{n}.webp" alt="{t}" width="660" height="1434" loading="lazy"><h3>{t}</h3><p>{d}</p></article>' for n, t, d in T["feats"])
     rail = '<div class="rail reveal" tabindex="0" aria-label="Screenshots">' + "".join(
         f'<img src="/dealcraft/img/{p}shot-{i}.webp" alt="DealCraft screenshot {i}" width="660" height="1434" loading="lazy">' for i in range(1, 9)) + "</div>"
