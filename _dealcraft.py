@@ -114,7 +114,7 @@ SUPPORT_EN = f"""
 <h2>How do I play?</h2>
 <p>A customer sits across the table. Read their line, then throw one of the cards in your hand up onto the table before the clock runs out (or tap it, then <i>Play this card</i>). Tap a raised card again to read the full sentence. The best card uses the right sales technique for this customer at this moment; some cards are traps that sound right. Tap <i>Why?</i> after a move to see why it worked or not. Win the customer over and close the deal to finish the chapter. The rules are on one page: menu (top right) → <i>How to play</i>.</p>
 <h2>Play without ads / restore my purchase</h2>
-<p>All chapters are free. To remove ads, open the menu (top right) → <i>Play without ads / restore purchase</i>. On a new iPhone, tap <i>Restore purchase</i> with the Apple ID you bought it with. If you bought the earlier full version, you already have it.</p>
+<p>All chapters are free. To remove ads, tap the gold diamond at the top of the home screen. On a new iPhone, tap <i>Restore purchase</i> with the Apple ID you bought it with. If you bought the earlier full version, you already have it.</p>
 <h2>Refunds</h2>
 <p>Purchases are handled by Apple: visit <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 <h2>Ads and privacy choices</h2>
@@ -133,7 +133,7 @@ SUPPORT_TR = f"""
 <h2>Nasıl oynanır?</h2>
 <p>Masanın karşısında bir müşteri oturur. Söylediğini oku, süre bitmeden elindeki kartlardan birini masaya fırlat (ya da dokunup <i>Bu kartı oyna</i>'ya bas). Tam cümleyi okumak için yükselen karta bir daha dokun. En iyi kart, bu müşteriye bu anda doğru satış tekniğini kullanır; bazı kartlar kulağa doğru gelen tuzaklardır. Hamlenden sonra <i>Neden?</i>'e dokunursan neden işe yaradığını ya da yaramadığını görürsün. Müşteriyi ikna edip satışı kapatınca bölüm biter. Kurallar tek sayfada: menü (sağ üst) → <i>Nasıl oynanır</i>.</p>
 <h2>Reklamsız oynamak / satın alımı geri yüklemek</h2>
-<p>Bütün bölümler ücretsiz. Reklamları kaldırmak için menüyü (sağ üst) aç, <i>Reklamsız oyna / satın alımı geri yükle</i>'ye dokun. Yeni bir iPhone'da, satın aldığın Apple kimliğiyle <i>Satın alımı geri yükle</i>'ye dokunman yeterli. Önceki tam sürümü aldıysan reklamsız sürüm zaten senin.</p>
+<p>Bütün bölümler ücretsiz. Reklamları kaldırmak için ana sayfanın üstündeki sarı elmasa dokun. Yeni bir iPhone'da, satın aldığın Apple kimliğiyle <i>Satın alımı geri yükle</i>'ye dokunman yeterli. Önceki tam sürümü aldıysan reklamsız sürüm zaten senin.</p>
 <h2>İade</h2>
 <p>Satın almaları Apple yönetir: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 <h2>Reklam ve gizlilik tercihleri</h2>
