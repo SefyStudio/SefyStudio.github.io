@@ -289,7 +289,7 @@ def game_page(cls, name, sub, tagline, live, url, video, folder, alts, features,
       <img class="icon" src="/{folder}/img/icon.png" alt="{name} app icon" width="128" height="128">
       <h1>{name}</h1><p class="sub">{sub}</p>
       <p class="lead">{tagline}</p>
-      <div class="actions">{store(url, live)}</div>
+      {f'<div class="actions">{store(url, live)}</div>' if url else ""}
     </div>
     <div class="video"><video src="/{folder}/img/preview.mp4" poster="/{folder}/img/poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="{name} gameplay"></video></div>
   </div>''')}
@@ -315,13 +315,12 @@ def game_page(cls, name, sub, tagline, live, url, video, folder, alts, features,
 
 LOOM = game_page("loom", "Loom Pop!", "Yarn Ball Shooter",
     "Shoot yarn balls into the rolling chain, match three of a colour and watch every pop race round the loom and knit a picture, stitch by stitch.",
-    True, LOOM_STORE, True, "loom-pop", LOOM_ALTS,
+    False, None, True, "loom-pop", LOOM_ALTS,
     [(1, "Aim, pop, weave", "Match three yarn balls of a colour. Each pop sends its yarn to the loom and the picture grows."),
      (2, "Fever combos", "Chain reactions pull the yarn back and pay out coins. Six in a row and Fever starts."),
      (5, "200 patterns", "Eight collections, from Kilim Classics to Sea Life, all in your pattern book.")],
     [("Patterns", "200 in 8 collections"), ("Device", "iPhone"), ("Price", "Free, optional No Ads"), ("Languages", "10")],
-    [("support.html", "Support", "Restore No Ads, coins, progress and ad choices."), ("privacy.html", "Privacy", "No accounts, no user database. Ads by Google AdMob."),
-     (LOOM_STORE, "App Store", "Free download for iPhone.")])
+    [("support.html", "Support", "Restore No Ads, coins, progress and ad choices."), ("privacy.html", "Privacy", "No accounts, no user database. Ads by Google AdMob.")])  # no store links: the game is not on the App Store (2027-01-01)
 
 MIX = game_page("mix", "Mix Bar", "Water Sort Puzzle",
     "Tap a glass, then another to pour. Flavours mix when you pour them: cherry on lemonade makes orange. Fill a glass with one flavour and serve the customer who ordered it.",
@@ -612,7 +611,7 @@ if __name__ == "__main__":
             page(base + (tr_name if tr else en_name), title_tr if tr else title_en, (title_tr if tr else title_en) + " · SefyStudio",
                  doc("", body_tr if tr else body_en), alt=("en" if tr else "tr", oth + (en_name if tr else tr_name)), **kw)
     page("/loom-pop/", "Loom Pop! Yarn Ball Shooter", "Aim, pop and weave: match three yarn balls and knit 200 patterns. Free for iPhone.", LOOM,
-         game="loom", current="loom", image="/loom-pop/img/poster.jpg", icon="/loom-pop/img/icon-180.png", extra='<meta name="apple-itunes-app" content="app-id=6822636298">\n', noindex=True)
+         game="loom", current="loom", image="/loom-pop/img/poster.jpg", icon="/loom-pop/img/icon-180.png", noindex=True)
     page("/loom-pop/support.html", "Loom Pop! Support", "Help with Loom Pop!: purchases, progress and ad choices.", doc("", LOOM_SUPPORT), game="loom", current="loom", icon="/loom-pop/img/icon-180.png")
     page("/loom-pop/privacy.html", "Loom Pop! Privacy Policy", "Privacy policy of Loom Pop! by SefyStudio.", doc("", LOOM_PRIVACY), game="loom", current="loom", icon="/loom-pop/img/icon-180.png")
     page("/mix-bar/", "Mix Bar: Water Sort Puzzle", "Pour, mix and serve: a water sort puzzle where flavours mix when you pour them. Free for iPhone.", MIX,
