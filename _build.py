@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Builds every page of the SefyStudio site from one template, styled by assets/site.css ("Studio" theme 2026-11-16: ink, white,
-violet and yellow; Syne / Instrument Serif / Geist. Earlier looks: cozy 2026-11-04,
-cream paper, warm ink outlines, Fredoka type and colour wave bands, the same language as Loom Pop! and Mix Bar).
+"""Builds every page of the SefyStudio site from one template, styled by assets/site.css ("Sefy" theme 2027-01: the studio's
+own brand leads, with Sefy orange on brand violet, DynaPuff for headings and Figtree for text. No single game sets the look).
 
     python3 _build.py
 
 Edit the page bodies below, never the generated .html files. Files starting with "_" are not published by GitHub Pages.
 Pip & Pals left the site on 2026-11-04; only its privacy, support and join pages stay (unlisted) because the app links them.
 
-DealCraft (2026-11-16): the site uses the Studio theme; only DealCraft's wide promo card (home page top, the
-DealCraft game card and the top of /dealcraft/) uses DealCraft's own "Masa" look (styles scoped to .dc-*).
+Home page games: every game in SHOWN gets the same card, in that order. To add a game, describe it in GAMES and put its
+key in SHOWN; the cards, the footer and the layout follow. Loom Pop!, Mix Bar and Pip & Pals are not in SHOWN because they
+are not on the App Store (checked 2027-01-01: their store links answer 404).
+
+DealCraft: only its wide promo card at the top of /dealcraft/ uses DealCraft's own "Masa" look (styles scoped to .dc-*).
 DealCraft pages: /dealcraft/ (EN), /dealcraft/tr/ (TR), each with privacy, support and terms; texts in _dealcraft.py.
 App Store links: Privacy /dealcraft/privacy.html (TR /dealcraft/tr/gizlilik.html), Support /dealcraft/support.html
 (TR /dealcraft/tr/destek.html), Marketing /dealcraft/.
@@ -34,8 +36,6 @@ APPLE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
          '-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 '
          '3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-4.2zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 '
          '1 .1 2.1-.6 2.8-1.4z"/></svg>')
-PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>'
-SPARK = '<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 Q11.6 8.4 19 10 Q11.6 11.6 10 19 Q8.4 11.6 1 10 Q8.4 8.4 10 1Z"/></svg>'
 
 
 def ver(rel):
@@ -51,20 +51,45 @@ def store(url, live=True, small=False):
             '<span><small>Download on the</small>App Store</span></a>')
 
 
-def band(cls, inner, sparks=True):
-    """A colour wave band with soft stripes and an ink edge, like the store art of our games."""
-    s = (f'<i class="sp s1">{SPARK}</i><i class="sp s2">{SPARK}</i><i class="sp s3">{SPARK}</i><i class="sp s4">{SPARK}</i>' if sparks else "")
-    return f'<div class="band {cls}">{s}{inner}<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 24 C240 62 480 56 720 30 S1200 64 1440 22 V60 H0 Z"/><path class="edge" d="M0 24 C240 62 480 56 720 30 S1200 64 1440 22"/></svg></div>'
+def band(cls, inner):
+    """A rounded colour panel: the top of a game's own page."""
+    return f'<div class="band {cls}">{inner}</div>'
+
+
+FONTS = "family=DynaPuff:wght@600..700&amp;family=Figtree:wght@400..800"
+DC_FONTS = "&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&amp;family=Schibsted+Grotesk:wght@500;700&amp;family=Martian+Mono:wght@600"  # DealCraft's promo card only
+
+# words of the shared header, contact block and footer
+UI = dict(
+    en=dict(games="Games", studio="Studio", contact="Contact", main="Main", other="Türkçe", hello="Say hello",
+            hello_text="Ideas, bugs, press or partnerships: we read every email and answer within a day or two.", about_game="Questions about {}? ",
+            copy="Copy email", copied="Copied", line="A small independent studio making games for iPhone.", over="About the game", support="Support", privacy="Privacy",
+            terms="Terms", about="How we work", brand="Brand assets",
+            marks="Apple, the Apple logo and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc."),
+    tr=dict(games="Oyunlar", studio="Stüdyo", contact="İletişim", main="Ana menü", other="English", hello="Bize yaz",
+            hello_text="Fikir, hata, basın ya da iş birliği: her e-postayı okuyor, bir iki gün içinde yanıtlıyoruz.", about_game="{} hakkında bir sorun mu var? ",
+            copy="E-postayı kopyala", copied="Kopyalandı", line="iPhone için oyun yapan küçük, bağımsız bir stüdyo.", over="Oyun hakkında", support="Destek", privacy="Gizlilik",
+            terms="Koşullar", about="Nasıl çalışıyoruz", brand="Marka dosyaları",
+            marks="Apple, Apple logosu ve iPhone, Apple Inc.’in ticari markalarıdır. App Store, Apple Inc.’in hizmet markasıdır."))
+
 
 
 def page(path, title, desc, body, game=None, current=None, image="/assets/brand/og-image.png", icon=None, extra="", noindex=False, lang="en", alt=None):
-    links = [("/dealcraft/", "DealCraft", "deal"), ("/dealcraft/tr/", "Türkçe", "dealtr"), ("/#about", "Studio", "about"), ("/#contact", "Contact", "contact")]
+    t = UI[lang]
+    home = current == "home"
+    links = [("/#games", t["games"], ""), ("/#about", t["studio"], "opt"), ("#contact" if "contact-sec" in body else "/#contact", t["contact"], "")]
+    if alt:
+        links.append((alt[1], t["other"], "lang"))
     if alt:
         extra += f'<link rel="alternate" hreflang="{alt[0]}" href="{SITE}{alt[1]}">\n<link rel="alternate" hreflang="{lang}" href="{SITE}{path}">\n'
     icons = (f'<link rel="icon" href="{icon}">\n<link rel="apple-touch-icon" href="{icon}">' if icon else
              '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">\n'
              '<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">')
-    nav = "".join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if k == current else ""}>{t}</a>' for h, t, k in links)
+    nav = "".join(f'<a href="{h}"{f" class={chr(34)}{k}{chr(34)}" if k else ""}{f" lang={chr(34)}{alt[0]}{chr(34)}" if k == "lang" else ""}>{x}</a>' for h, x, k in links)
+    mark = ('<img src="/assets/brand/sefy-wordmark-white.svg" alt="" width="1163" height="660">' if home else
+            '<img src="/assets/brand/sefystudio-logo-horizontal.svg" alt="" width="1853" height="660">')
+    fonts = FONTS + (DC_FONTS if "dc-promo" in body else "")
+    foot = "".join(f'<div><h3>{g["name"]}</h3><ul>' + "".join(f'<li><a href="{h}">{t[k]}</a></li>' for k, h in FOOTER[g["cls"]][lang]) + "</ul></div>\n    " for g in GAMES if g["cls"] in SHOWN)
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     html = f"""<!doctype html>
 <html lang="{lang}">
@@ -73,7 +98,7 @@ def page(path, title, desc, body, game=None, current=None, image="/assets/brand/
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-{robots}<meta name="theme-color" content="#fff6ea">
+{robots}<meta name="theme-color" content="{'#7b44ff' if home else '#f7f5ff'}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -83,28 +108,25 @@ def page(path, title, desc, body, game=None, current=None, image="/assets/brand/
 {icons}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&amp;family=Schibsted+Grotesk:wght@500;700&amp;family=Martian+Mono:wght@600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fonts}&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ver('assets/site.css')}">
 {extra}</head>
-<body{f' data-game="{game}"' if game else ""}>
+<body{' class="home"' if home else ""}{f' data-game="{game}"' if game else ""}>
 <header class="nav"><div class="wrap bar">
-  <a class="logo wm" href="/" aria-label="SefyStudio"><img src="/assets/brand/favicon-192.png" alt="" width="34" height="34"><span class="wm-t">Sefy<span>Studio</span></span></a>
-  <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
-  <nav aria-label="Main">{nav}</nav>
+  <a class="logo" href="/" aria-label="SefyStudio">{mark}</a>
+  <nav{' class="has-lang"' if alt else ""} aria-label="{t['main']}">{nav}</nav>
 </div></header>
 <main>
 {body.strip()}
 </main>
 <footer><div class="wrap">
   <div class="cols">
-    <div class="brand"><a class="logo wm light" href="/" aria-label="SefyStudio"><img src="/assets/brand/favicon-192.png" alt="" width="34" height="34"><span class="wm-t">Sefy<span>Studio</span></span></a>
-      <p>A small independent studio making well-crafted games for iPhone.</p></div>
-    <div><h4>DealCraft</h4><ul><li><a href="/dealcraft/">Overview</a> · <a href="/dealcraft/tr/">TR</a></li>
-      <li><a href="/dealcraft/support.html">Support</a></li><li><a href="/dealcraft/privacy.html">Privacy</a></li><li><a href="/dealcraft/terms.html">Terms</a></li></ul></div>
-    <div><h4>Studio</h4><ul><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li><li><a href="https://www.youtube.com/@sefystudio">YouTube</a></li>
-      <li><a href="/brand/">Brand assets</a></li><li><a href="/app-ads.txt">app-ads.txt</a></li></ul></div>
+    <div class="brand"><a class="logo" href="/" aria-label="SefyStudio"><img src="/assets/brand/sefy-wordmark-white.svg" alt="" width="1163" height="660" loading="lazy"></a>
+      <p>{t['line']}</p></div>
+    {foot}<div><h3>SefyStudio</h3><ul><li><a href="/#about">{t['about']}</a></li><li><a href="https://www.youtube.com/@sefystudio">YouTube</a></li>
+      <li><a href="/brand/">{t['brand']}</a></li></ul></div>
   </div>
-  <p class="legal">© <span id="year">2026</span> SefyStudio · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>Apple, the Apple logo and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+  <p class="legal">© <span id="year">2027</span> SefyStudio · <a href="/privacy.html">SefyStudio Publisher privacy</a> · <a href="/terms.html">terms</a> · <a href="/app-ads.txt">app-ads.txt</a><br>{t['marks']}</p>
 </div></footer>
 <script src="/assets/site.js?v={ver('assets/site.js')}" defer></script>
 </body>
@@ -117,12 +139,13 @@ def page(path, title, desc, body, game=None, current=None, image="/assets/brand/
     print("wrote", os.path.relpath(out, ROOT))
 
 
-def contact(game_name=None):
-    what = f"Questions about {game_name}? " if game_name else ""
-    return f"""<section id="contact"><div class="wrap">
-  <div class="contact card reveal">
-    <div><h2>Say hello</h2><p>{what}Ideas, bugs, press or partnerships: we read every email and answer within a day or two.</p></div>
-    <div class="copy-row"><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><button class="btn primary" type="button" data-copy="{EMAIL}">Copy email</button></div>
+def contact(game_name=None, lang="en"):
+    t = UI[lang]
+    what = t["about_game"].format(game_name) if game_name else ""
+    return f"""<section id="contact" class="contact-sec"><div class="wrap">
+  <div class="contact">
+    <div><h2>{t["hello"]}</h2><p>{what}{t["hello_text"]}</p></div>
+    <div class="copy-row"><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><button class="btn primary" type="button" data-copy="{EMAIL}" data-done="{t["copied"]}">{t["copy"]}</button></div>
   </div>
 </div></section>"""
 
@@ -185,52 +208,71 @@ GAMES = [
 ]
 
 
+SHOWN = ("dc",)  # the games on the home page and in the footer, by their GAMES key
+FOOTER = dict(
+    dc=dict(en=[("over", "/dealcraft/"), ("support", "/dealcraft/support.html"), ("privacy", "/dealcraft/privacy.html"), ("terms", "/dealcraft/terms.html")],
+            tr=[("over", "/dealcraft/tr/"), ("support", "/dealcraft/tr/destek.html"), ("privacy", "/dealcraft/tr/gizlilik.html"), ("terms", "/dealcraft/tr/kosullar.html")]),
+    loom={k: [("over", "/loom-pop/"), ("support", "/loom-pop/support.html"), ("privacy", "/loom-pop/privacy.html")] for k in ("en", "tr")},
+    mix={k: [("over", "/mix-bar/"), ("support", "/mix-bar/support.html"), ("privacy", "/mix-bar/privacy.html")] for k in ("en", "tr")})
+
+
 def game_card(g):
-    chips = "".join(f'<span class="chip">{c}</span>' for c in g["chips"])
-    return f"""<article class="game card reveal {g['cls']}">
-      {band(g['cls'], f'<a class="shot" href="{g["page"]}"><img src="{g["shot"]}" alt="{g["name"]} screenshot" width="660" height="1434" loading="lazy"></a>')}
-      <div class="body">
-        <img class="icon" src="{g['icon']}" alt="{g['name']} app icon" width="96" height="96" loading="lazy">
-        <div><h3>{g['name']}</h3><p class="sub">{g['sub']}</p></div>
+    chips = "".join(f'<li class="chip">{c}</li>' for c in g["chips"])
+    return f"""<article class="game card {g['cls']}">
+      <a class="shot" href="{g['page']}" tabindex="-1" aria-hidden="true"><img src="{g['shot']}" alt="" width="660" height="1434" loading="lazy"></a>
+      <div class="info">
+        <div class="id"><img class="icon" src="{g['icon']}" alt="" width="96" height="96" loading="lazy"><div><h3>{g['name']}</h3><p class="sub">{g['sub']}</p></div></div>
+        <p>{g['text']}</p>
+        <ul class="chips">{chips}</ul>
+        <div class="cta">{g['cta']}<a class="btn small" href="{g['page']}" aria-label="More about {g['name']}">More about it</a></div>
       </div>
-      <p>{g['text']}</p>
-      <div class="chips">{chips}</div>
-      <div class="cta">{g['cta']}<a class="btn ghost small" href="{g['page']}">See the game</a></div>
     </article>"""
 
 
-HOME = f"""
-<section class="spotlight"><div class="wrap">{dc_promo("en", "h2")}</div></section>
+# Sefy, redrawn in two layers so the page edge can pass between body and paws (same shapes as assets/brand/sefy-mascot.svg)
+_RAYS = ("M37150 47175 c-411 -60 -741 -278 -900 -595 -203 -405 -217 -827 -55 -1645 24 -121 49 -265 55 -320 6 -55 31 -176 55 -270 24 -93 52 -218 64 -276 11 -59 39 -164 60 -235 22 -71 47 -155 55 -186 9 -32 45 -115 80 -185 445 -886 1564 -620 1716 407 12 80 37 208 55 285 19 77 44 217 55 310 12 94 32 233 45 310 54 318 118 970 119 1210 3 772 -625 1305 -1404 1190z "
+         "M42045 45504 c-460 -86 -690 -256 -1051 -773 -43 -63 -129 -184 -189 -270 -61 -86 -155 -222 -210 -304 -55 -81 -133 -196 -173 -255 -186 -274 -428 -694 -516 -892 -303 -685 17 -1333 659 -1335 308 0 770 244 1510 798 1210 907 1558 1535 1269 2292 -189 492 -791 835 -1299 739z "
+         "M44380 40793 c-110 -8 -256 -35 -342 -62 -51 -17 -147 -43 -213 -60 -66 -17 -160 -44 -209 -61 -50 -16 -124 -40 -165 -51 -42 -12 -116 -38 -166 -59 -49 -21 -137 -54 -195 -73 -153 -52 -333 -121 -430 -167 -47 -22 -125 -55 -175 -74 -558 -210 -849 -560 -849 -1021 1 -498 349 -832 899 -865 1880 -114 2440 -53 2876 308 528 438 540 1315 25 1827 -270 269 -631 391 -1056 358z")
+SEFY_BACK = f"""<div class="sefy back" aria-hidden="true"><svg viewBox="490 80 670 600"><defs>
+<radialGradient id="hOr" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#FFC765"/><stop offset=".55" stop-color="#FFA23A"/><stop offset="1" stop-color="#F57A1C"/></radialGradient>
+<filter id="hBl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<clipPath id="hBody"><path d="M606 700 C596 470 610 330 700 270 C760 228 880 222 950 262 C1015 300 1040 380 1028 450 C1018 515 1006 600 1000 700 Z"/></clipPath></defs>
+<g class="in"><g class="up"><g transform="scale(.25) translate(0 5136) scale(.1 -.1)"><path fill="#FFC765" d="{_RAYS}"/></g>
+<path fill="url(#hOr)" d="M606 700 C596 470 610 330 700 270 C760 228 880 222 950 262 C1015 300 1040 380 1028 450 C1018 515 1006 600 1000 700 Z"/>
+<g clip-path="url(#hBody)"><ellipse cx="760" cy="300" rx="110" ry="55" fill="#FFE0A0" opacity=".7" filter="url(#hBl)"/></g>
+<g class="eyes" fill="#16112A"><g transform="rotate(16 831 392)"><rect class="lid" x="804" y="338" width="54" height="108" rx="27"/></g><g transform="rotate(16 942 428)"><rect class="lid" x="915" y="378" width="54" height="100" rx="27"/></g></g>
+</g></g></svg></div>"""
+SEFY_FRONT = """<div class="sefy front" aria-hidden="true"><svg viewBox="490 80 670 600"><defs>
+<radialGradient id="hPaw" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFC25E"/><stop offset=".6" stop-color="#FFA23A"/><stop offset="1" stop-color="#F28420"/></radialGradient>
+<filter id="hBl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<g class="in"><g class="up"><g transform="rotate(-8 604 562)"><ellipse cx="604" cy="562" rx="93" ry="60" fill="url(#hPaw)"/><ellipse cx="581" cy="535" rx="42" ry="13" fill="#FFE2A8" opacity=".75" filter="url(#hBl2)"/></g>
+<g transform="rotate(14 1020 580)"><ellipse cx="1020" cy="580" rx="88" ry="62" fill="url(#hPaw)"/><ellipse cx="998" cy="552" rx="40" ry="14" fill="#FFE2A8" opacity=".75" filter="url(#hBl2)"/></g></g></g></svg></div>"""
 
+HOME = f"""
 <section class="hero">
-  {band("home", f'''<div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="kicker">SefyStudio · Independent studio</p>
-      <h1>Games worth <em>getting good</em> at.</h1>
-      <p class="lead">A small independent studio making iPhone games with real writing, hand-made art and fair rules. Our first: DealCraft, a sales-training card game with 180 hand-written customers.</p>
-      <div class="actions"><a class="btn primary" href="/dealcraft/">See DealCraft</a><a class="btn ghost light" href="/dealcraft/tr/">Türkçe</a></div>
-    </div>
-    <div class="hero-shots" aria-hidden="true">
-      <img class="ph a" src="/dealcraft/img/en-raw-turn.webp" alt="" width="660" height="1434">
-      <img class="ph b" src="/dealcraft/img/en-shot-1.webp" alt="" width="660" height="1434">
-    </div>
-  </div>''')}
+  <div class="wrap"><div class="copy">
+    <h1>We make games for iPhone.</h1>
+    <p class="lead">SefyStudio is a small independent studio. The people who write, draw and test our games are the ones who answer your email.</p>
+    <div class="actions"><a class="btn sun" href="#games">See our games</a><a class="btn line" href="#contact">Say hello</a></div>
+  </div></div>
+  {SEFY_BACK}
+  <svg class="edge" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 88 C250 88 320 20 500 20 S750 88 1000 88 V101 H0Z"/></svg>
+  {SEFY_FRONT}
+  <button class="poke" type="button" aria-label="Poke Sefy"></button>
 </section>
 
-<section id="about"><div class="wrap">
-  <div class="about card reveal">
-    <img class="mascot" src="/assets/brand/sefy-mascot.svg" alt="Sefy, the SefyStudio mascot" width="220" height="220" loading="lazy">
-    <div>
-      <h2>Small studio, <em>finished</em> games.</h2>
-      <p class="lead">Every game is written, drawn, tested and supported by the people who made it. If you write to us, someone who works on the game answers.</p>
-    </div>
-  </div>
-  <div class="tiles">
-    <div class="tile card reveal"><b>180</b><h3>hand-written customers</h3><p>Every DealCraft chapter is a real conversation, written by hand, with its own lesson.</p></div>
-    <div class="tile card reveal"><b>13</b><h3>real techniques</h3><p>SPIN, LAER, Feel-Felt-Found, value framing and more, each explained when it works and when it backfires.</p></div>
-    <div class="tile card reveal"><b>0</b><h3>accounts needed</h3><p>No sign-up walls. Your progress stays on your device; the leaderboard is optional.</p></div>
-    <div class="tile card reveal"><b>2</b><h3>languages</h3><p>Every customer, card and lesson written in Turkish and English.</p></div>
-  </div>
+<section id="games"><div class="wrap">
+  <div class="section-head"><h2>Our games</h2></div>
+  <div class="games">{"".join(game_card(g) for g in GAMES if g["cls"] in SHOWN)}</div>
+</div></section>
+
+<section id="about" class="studio"><div class="wrap">
+  <div><h2>Small studio, finished games.</h2><img class="mascot" src="/assets/brand/sefy-mascot.svg" alt="" width="1540" height="1460" loading="lazy"></div>
+  <dl>
+    <div><dt>Made by us, start to finish</dt><dd>Every game is written, drawn, tested and supported by the people who made it.</dd></div>
+    <div><dt>No account needed</dt><dd>There is no sign-up. Your progress stays on your device.</dd></div>
+    <div><dt>A person answers</dt><dd>If you write to us, someone who works on the game writes back.</dd></div>
+  </dl>
 </div></section>
 {contact()}
 """
@@ -346,7 +388,7 @@ def deal_page(lang):
   <div class="faq card reveal"><h2>{T["faq"]}</h2>{faq}</div>
   <div class="help">{helps}</div>
 </div></section>
-{contact("DealCraft")}
+{contact("DealCraft", lang)}
 """
 
 
@@ -500,22 +542,24 @@ BRAND = """
 <h1>Brand assets</h1>
 <p>Logos and icons of SefyStudio for press and partners. Please keep the colours and proportions as they are.</p>
 <div class="brand-grid">
-  <a class="card" href="/assets/brand/sefystudio-logo-horizontal.svg"><img src="/assets/brand/sefystudio-logo-horizontal.svg" alt="Horizontal logo"><span>Horizontal logo · SVG</span></a>
-  <a class="card dark" href="/assets/brand/sefystudio-logo-horizontal-white.svg"><img src="/assets/brand/sefystudio-logo-horizontal-white.svg" alt="Horizontal logo, white"><span>For dark backgrounds · SVG</span></a>
-  <a class="card" href="/assets/brand/sefystudio-logo.png"><img src="/assets/brand/sefystudio-logo.png" alt="Stacked logo"><span>Stacked logo · PNG</span></a>
-  <a class="card" href="/assets/brand/sefy-avatar.png"><img src="/assets/brand/sefy-avatar.png" alt="Avatar" style="border-radius:50%;max-width:180px;margin:auto"><span>Avatar · PNG</span></a>
+  <a href="/assets/brand/sefystudio-logo-horizontal.svg"><img src="/assets/brand/sefystudio-logo-horizontal.svg" alt="Horizontal logo"><span>Horizontal logo · SVG</span></a>
+  <a class="dark" href="/assets/brand/sefystudio-logo-horizontal-white.svg"><img src="/assets/brand/sefystudio-logo-horizontal-white.svg" alt="Horizontal logo, white"><span>For dark backgrounds · SVG</span></a>
+  <a href="/assets/brand/sefy-wordmark.svg"><img src="/assets/brand/sefy-wordmark.svg" alt="Word mark"><span>Word mark · SVG</span></a>
+  <a class="dark" href="/assets/brand/sefy-wordmark-white.svg"><img src="/assets/brand/sefy-wordmark-white.svg" alt="Word mark, white"><span>Word mark for dark backgrounds · SVG</span></a>
+  <a href="/assets/brand/sefystudio-logo.png"><img src="/assets/brand/sefystudio-logo.png" alt="Stacked logo"><span>Stacked logo · PNG</span></a>
+  <a href="/assets/brand/sefy-avatar.png"><img src="/assets/brand/sefy-avatar.png" alt="Avatar" style="border-radius:50%"><span>Avatar · PNG</span></a>
 </div>
 <h2>Colours</h2>
-<p>Violet #7B44FF · Orange #FFA23A · Sunny #FFC765 · Deep Blue #3F3BF2 · Ink #14101F · Paper #F7F5FF</p>
+<ul class="swatches"><li><i style="background:#7B44FF"></i>Violet<br>#7B44FF</li><li><i style="background:#FFA23A"></i>Orange<br>#FFA23A</li><li><i style="background:#FFC765"></i>Sunny<br>#FFC765</li><li><i style="background:#3F3BF2"></i>Deep Blue<br>#3F3BF2</li><li><i style="background:#14101F"></i>Ink<br>#14101F</li><li><i style="background:#F7F5FF"></i>Paper<br>#F7F5FF</li></ul>
 """
 
 NOTFOUND = """
-<div class="wrap"><article class="doc card" style="text-align:center">
-  <img src="/assets/brand/sefy-mascot.svg" alt="" width="200" height="190" style="margin:0 auto 12px;width:200px">
-  <h1>Oops, a dropped stitch!</h1>
-  <p>The page you were looking for could not be found.</p>
-  <p style="margin-top:22px"><a class="btn primary" href="/">Back to SefyStudio</a></p>
-</article></div>
+<div class="wrap lost">
+  <img src="/assets/brand/sefy-mascot.svg" alt="" width="1540" height="1460">
+  <h1>Sefy can’t find that page.</h1>
+  <p>The link may be old, or the address has a typo.</p>
+  <a class="btn primary" href="/">Go to the home page</a>
+</div>
 """
 
 PUBLISHER_PRIVACY = f"""
@@ -552,7 +596,7 @@ PUBLISHER_TERMS = f"""
 """
 
 if __name__ == "__main__":
-    page("/", "SefyStudio · Games for iPhone", "SefyStudio is a small independent studio making iPhone games. Our first: DealCraft, the sales-training card game with 180 hand-written customers.", HOME, current="home")
+    page("/", "SefyStudio · Games for iPhone", "SefyStudio is a small independent studio making games for iPhone.", HOME, current="home")
     for lang, base in (("en", "/dealcraft/"), ("tr", "/dealcraft/tr/")):
         tr = lang == "tr"
         oth = "/dealcraft/" if tr else "/dealcraft/tr/"
